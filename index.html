@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Happy New Year 2027 | Krishnanand & Dolly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Night Sky Stars & Fireworks Canvas -->
+  <canvas id="skyCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Floating Piggy & Favorite Food Layer -->
+  <div id="floatingLayer" aria-hidden="true"></div>
+
+  <!-- Sky Lanterns Layer -->
+  <div id="lanternLayer" aria-hidden="true"></div>
+
+  <!-- PASSWORD LOCK SCREEN (Mobile Keyboard Friendly) -->
+  <div id="lockOverlay" class="intro-overlay">
+    <div class="intro-card lock-card">
+      <div class="intro-pig-badge" id="introPigSvg"></div>
+      <p class="intro-subtitle">Private Midnight Surprise For</p>
+      <h1 class="intro-title">Dolly Yadav</h1>
+      <p class="intro-from">Locked With Love By <span>Krishnanand Yadav</span></p>
+      <div class="gold-divider"><span>🔒</span></div>
+      <p class="intro-hint">Black &amp; Gold Night • Happy New Year 2027</p>
+
+      <form id="passwordForm" class="password-form" autocomplete="off">
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Enter Secret Password..."
+            enterkeyhint="go"
+            required
+          />
+          <button type="button" id="togglePassBtn" class="eye-btn" aria-label="Show password">👁️</button>
+        </div>
+        <p id="passwordError" class="password-error"></p>
+        <button type="submit" class="gold-btn pulse-btn full-btn">
+          <span>Unlock Surprise ✨</span>
+        </button>
+      </form>
+      <p class="pass-clue">Hint: Only Krishnanand's Jaan knows the code 💛</p>
+    </div>
+  </div>
+
+  <!-- Compact Mobile Top Bar -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span>🐷</span>
+      <span>K &amp; D • 2027</span>
+    </div>
+    <div class="top-actions">
+      <button id="fireworkBtn" class="icon-btn" aria-label="Fireworks">🎆</button>
+      <button id="musicBtn" class="icon-btn" aria-label="Toggle Music">🔇</button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content hidden-main">
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="moon-glow"></div>
+      <div class="hero-badge">✦ BLACK &amp; GOLD NIGHT ✦</div>
+      <h1 class="hero-heading">
+        <span class="script-accent">Happy New Year</span>
+        <span class="year-gold">2027</span>
+      </h1>
+      <div class="couple-names">
+        <span>Krishnanand Yadav</span>
+        <span class="heart-pig">💛🐷💛</span>
+        <span>Dolly Yadav</span>
+      </div>
+      <p class="hero-tagline">
+        Naya saal, wahi purana pyar — black aesthetic, golden sapne, aur hamari cute si <strong>Piggy</strong> duniya.
+      </p>
+
+      <!-- Live Countdown to 12:00 AM IST -->
+      <div class="countdown-wrapper" id="countdownBox">
+        <p class="countdown-label" id="countdownLabel">Countdown to 12:00 AM • 2027</p>
+        <div class="countdown-grid">
+          <div class="time-box">
+            <span id="cdDays">00</span>
+            <small>Days</small>
+          </div>
+          <div class="time-box">
+            <span id="cdHours">00</span>
+            <small>Hrs</small>
+          </div>
+          <div class="time-box">
+            <span id="cdMinutes">00</span>
+            <small>Min</small>
+          </div>
+          <div class="time-box">
+            <span id="cdSeconds">00</span>
+            <small>Sec</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="#midnight-vault" class="gold-btn full-mobile-btn">12:00 AM Big Surprise 🕛</a>
+        <a href="#memories" class="outline-gold-btn full-mobile-btn">View Full Photos ✨</a>
+      </div>
+    </section>
+
+    <!-- MAIN FOCUS: ROYAL PIGGY CORNER -->
+    <section id="piggy-zone" class="section">
+      <div class="section-header">
+        <span class="section-kicker">HAMARA PERSONAL NAAM</span>
+        <h2 class="section-title">Royal Piggy Corner 👑</h2>
+        <p class="section-desc">
+          Duniya ke liye sirf ek word hoga, par hamare liye <strong>"Pig"</strong> sabse pyara personal naam hai. Piggy par tap karo!
+        </p>
+      </div>
+
+      <div class="piggy-stage">
+        <div class="piggy-aura"></div>
+        <button id="interactivePiggy" class="piggy-mascot-btn" aria-label="Tap the Royal Piggy">
+          <div id="heroPigSvg"></div>
+        </button>
+        <div id="piggySpeech" class="piggy-speech">
+          "Oink Oink! Happy New Year 2027 meri pyari Dolly! Tap me! 💛"
+        </div>
+        <div class="piggy-stats">
+          <div class="stat-pill">Piggy Taps: <strong id="pigTapCount">0</strong> 🐷</div>
+          <button id="pigShowerBtn" class="mini-gold-btn">Piggy Rain ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR 4 FULL PHOTOS (MOBILE OPTIMIZED, ZERO CROPPING) -->
+    <section id="memories" class="section">
+      <div class="section-header">
+        <span class="section-kicker">4 FULL PHOTOS • 4 UNIQUE STYLES</span>
+        <h2 class="section-title">Our Golden Moments ✨</h2>
+        <p class="section-desc">
+          Har photo poori dikhegi — bina face crop hue. Kisi bhi photo par tap karke fullscreen zoom dekho!
+        </p>
+      </div>
+
+      <div class="gallery-showcase">
+        <!-- Photo 1: Royal Golden Arch -->
+        <article class="photo-item style-arch" data-caption="Royal Black & Gold Vibes ✨ — Krishnanand & Dolly">
+          <div class="arch-frame">
+            <span class="frame-tag">01 • Royal Arch</span>
+            <div class="full-photo-wrap">
+              <img src="https://i.ibb.co/F4W8qD5x/IMG-20260924-WA0006.jpg" alt="Krishnanand and Dolly Memory 1" loading="lazy" />
+            </div>
+            <div class="photo-caption-box">
+              <h3>Forever My Favorite</h3>
+              <p>Black aesthetic &amp; golden smile 💛</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Photo 2: Midnight Luxury Polaroid -->
+        <article class="photo-item style-polaroid" data-caption="Midnight Polaroid Memory 🐷 — My Cutest Piggy">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-frame">
+            <span class="frame-tag">02 • Midnight Polaroid</span>
+            <div class="full-photo-wrap">
+              <img src="https://i.ibb.co/nMD5Y8Mb/IMG-20261210-WA0030.jpg" alt="Krishnanand and Dolly Memory 2" loading="lazy" />
+            </div>
+            <div class="polaroid-caption">
+              <span class="handwritten">My Cutest Piggy 🐷✨</span>
+              <small>Dec 2026 → Forever 2027</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- Photo 3: Celestial Starlight Frame -->
+        <article class="photo-item style-celestial" data-caption="Starlight Frame 🌙 — You Are My Whole Night Sky">
+          <div class="celestial-frame">
+            <div class="celestial-crown">👑</div>
+            <span class="frame-tag">03 • Celestial Starlight</span>
+            <div class="full-photo-wrap celestial-photo-box">
+              <img src="https://i.ibb.co/qMHCTZMZ/Snapchat-1232266550.jpg" alt="Krishnanand and Dolly Memory 3" loading="lazy" />
+            </div>
+            <div class="photo-caption-box">
+              <h3>Star of My Night Sky</h3>
+              <p>Chand bhi feeka lagta hai tumhare samne 🌙</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Photo 4: Glassmorphic Luxury Keepsake -->
+        <article class="photo-item style-glass" data-caption="Golden Keepsake 2027 💎 — Always Together">
+          <div class="glass-frame">
+            <div class="gold-ribbon">2027 ★</div>
+            <span class="frame-tag">04 • Luxury Keepsake</span>
+            <div class="full-photo-wrap">
+              <img src="https://i.ibb.co/HpMtKgsX/Snapchat-1688418536.jpg" alt="Krishnanand and Dolly Memory 4" loading="lazy" />
+            </div>
+            <div class="photo-caption-box left-align">
+              <h3>Always You &amp; Me</h3>
+              <p>Har naye saal mein bas tumhara saath chahiye ✨</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SURPRISES ZONE -->
+    <section id="surprises" class="section">
+      <div class="section-header">
+        <span class="section-kicker">SURPRISE #1 • TAP TO UNWRAP</span>
+        <h2 class="section-title">3 Golden Gift Boxes 🎁</h2>
+        <p class="section-desc">Har box par tap karo aur apna 2027 gift dekho!</p>
+      </div>
+
+      <div class="gift-grid">
+        <div class="gift-box" data-gift="1">
+          <div class="gift-top-row"><span>🎀</span><span class="gift-emoji">🎁</span></div>
+          <h3>Gift Box 01</h3>
+          <p class="gift-hint">Tap to open</p>
+          <div class="gift-reveal">
+            <strong>Unlimited Food Date Pass 🥟</strong>
+            <p>Momos + Golgappa + Kaju Katli + Soyabean + Gobhi — jab bolo tab treat pakki! 💛</p>
+          </div>
+        </div>
+
+        <div class="gift-box" data-gift="2">
+          <div class="gift-top-row"><span>👑</span><span class="gift-emoji">🎁</span></div>
+          <h3>Gift Box 02</h3>
+          <p class="gift-hint">Tap to open</p>
+          <div class="gift-reveal">
+            <strong>Lifetime Piggy Crown 🐷</strong>
+            <p>Chahe jitna bhi gussa ho jao, tum hamesha meri number 1 Piggy rahogi! ✨</p>
+          </div>
+        </div>
+
+        <div class="gift-box" data-gift="3">
+          <div class="gift-top-row"><span>💛</span><span class="gift-emoji">🎁</span></div>
+          <h3>Gift Box 03</h3>
+          <p class="gift-hint">Tap to open</p>
+          <div class="gift-reveal">
+            <strong>24/7 Priority Pass 📞</strong>
+            <p>Raat ke 2 baje ho ya subah ke 6 — meri jaan Dolly ke liye main hamesha hazir hoon! 🌙</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SURPRISE #2: MOBILE TOUCH SCRATCH CARD -->
+      <div class="sub-block">
+        <div class="section-header compact-header">
+          <span class="section-kicker">SURPRISE #2 • FINGER SCRATCH</span>
+          <h2 class="section-title">Golden Scratch Card ✨</h2>
+          <p class="section-desc">Ungli se gold card ko scratch karo!</p>
+        </div>
+
+        <div class="scratch-wrapper">
+          <div class="scratch-card">
+            <div class="scratch-underneath">
+              <span class="scratch-badge">★ VIP 2027 COUPON ★</span>
+              <h3>1000 Tight Hugs &amp; Endless Love 💛</h3>
+              <p>Valid Forever • For <strong>Dolly Yadav</strong></p>
+              <small>From Krishnanand Yadav 🐷✨</small>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+          <button id="resetScratchBtn" class="mini-gold-btn" style="margin-top:14px;">Scratch Again 🔄</button>
+        </div>
+      </div>
+
+      <!-- SURPRISE #3: SKY LANTERN WISH -->
+      <div class="sub-block">
+        <div class="section-header compact-header">
+          <span class="section-kicker">SURPRISE #3 • MIDNIGHT WISH</span>
+          <h2 class="section-title">2027 Sky Lantern 🏮</h2>
+          <p class="section-desc">Apni 2027 ki wish likho aur aasman mein udao!</p>
+        </div>
+
+        <div class="lantern-box">
+          <input
+            type="text"
+            id="wishInput"
+            maxlength="80"
+            placeholder="Write your 2027 wish, Dolly..."
+          />
+          <button id="launchLanternBtn" class="gold-btn full-mobile-btn">Release Lantern 🏮✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SPECIAL CRAVINGS & INSIDE JOKES -->
+    <section id="favorites" class="section">
+      <div class="section-header">
+        <span class="section-kicker">HAMARI SPECIAL LIST</span>
+        <h2 class="section-title">Piggy &amp; Favorite Vibes</h2>
+        <p class="section-desc">Har card par tap karke apna cute secret note padho!</p>
+      </div>
+      <div class="cravings-grid" id="cravingsGrid"></div>
+    </section>
+
+    <!-- NEW YEAR LOVE LETTER ENVELOPE -->
+    <section id="letter" class="section">
+      <div class="section-header">
+        <span class="section-kicker">DIL SE DOLLY KE LIYE</span>
+        <h2 class="section-title">Midnight Love Letter 💌</h2>
+      </div>
+
+      <div class="envelope-container">
+        <div id="letterEnvelope" class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal"><span>K 💛 D</span></div>
+          <div class="envelope-front-text">Tap Golden Seal to Open</div>
+        </div>
+
+        <div id="letterPaper" class="letter-paper hidden-letter">
+          <button id="closeLetterBtn" class="close-letter-btn" aria-label="Close letter">✕</button>
+          <p class="letter-date">31 December 2026 • Midnight</p>
+          <h3 class="letter-salutation">Meri Pyari Dolly (My Piggy 🐷),</h3>
+          <p>
+            Happy New Year 2027! Jab ye naya saal shuru ho raha hai, main bas itna kehna chahta hoon ki meri zindagi ka sabse khoobsurat hissa tum ho.
+          </p>
+          <p>
+            Hamara pasandida <strong>Black colour</strong> ho ya raat ka ye chamakta <strong>Golden sky</strong>, tumhare bina sab adhoora hai. 2027 mein aur bhi dher saari <strong>Momos</strong> aur <strong>Golgappa</strong> dates, <strong>Kaju Katli</strong> jaisi mithaas, aur <strong>Gobhi</strong> &amp; <strong>Soyabean</strong> wali masti saath mein karni hai!
+          </p>
+          <p>
+            Hamesha aise hi hasti rehna, meri cute si <strong>Piggy</strong> bankar meri duniya roshan karti rehna. Main har saal, har din tumhara saath nibhaunga.
+          </p>
+          <div class="letter-sign">
+            <span>Forever Yours,</span>
+            <strong>Krishnanand Yadav 💛🐷</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12:00 AM MIDNIGHT BIG SURPRISE VAULT -->
+    <section id="midnight-vault" class="section">
+      <div class="section-header">
+        <span class="section-kicker">GRAND FINALE • 12:00 AM SHARP</span>
+        <h2 class="section-title">12:00 AM Big Surprise 🕛👑</h2>
+        <p class="section-desc">
+          Ye sabse bada surprise theek <strong>12:00 AM (1 Jan 2027)</strong> par apne aap unlock hoga!
+        </p>
+      </div>
+
+      <!-- LOCKED STATE -->
+      <div id="vaultLocked" class="vault-card locked-state">
+        <div class="vault-lock-icon">🔒</div>
+        <h3>Locked Until 12:00 AM</h3>
+        <p class="vault-sub">Bas thoda sa intezaar aur, meri jaan Dolly... 12 bajte hi ye Golden Vault khul jayega!</p>
+        <div class="vault-timer-pill">
+          Unlocks in: <strong id="vaultCountdownText">00:00:00</strong>
+        </div>
+        <button id="tryOpenVaultBtn" class="outline-gold-btn full-mobile-btn" style="margin-top:18px;">
+          Try Opening Vault 🔐
+        </button>
+      </div>
+
+      <!-- UNLOCKED STATE -->
+      <div id="vaultUnlocked" class="vault-card unlocked-state hidden-vault">
+        <div class="vault-crown-burst">👑💍🐷✨</div>
+        <span class="unlocked-badge">✦ UNLOCKED • 1 JAN 2027 ✦</span>
+        <h3 class="vault-grand-title">Happy New Year 2027, Meri Jaan Dolly!</h3>
+        <p class="vault-vow">
+          "12 baj gaye, naya saal aa gaya — aur is naye saal ki sabse pehli dua aur sabse pehla pyaar sirf tumhare naam, <strong>Dolly Yadav</strong>.
+          Tum sirf meri girlfriend nahi, meri sukoon, meri muskaan, meri cutest <strong>Piggy</strong> aur meri poori duniya ho.
+          2027 mein hum saath hasenge, saath ladenge, saath manayenge, aur kabhi ek doosre ka haath nahi chhodenge.
+          <strong>I Love You Forever, Dolly!</strong>"
+        </p>
+
+        <div class="couple-certificate">
+          <div class="cert-border">
+            <span class="cert-top">OFFICIAL 2027 FOREVER CERTIFICATE</span>
+            <h4>Krishnanand &amp; Dolly</h4>
+            <p>Certified Royal Piggy Couple of 2027 🐷👑</p>
+            <div class="cert-tags">
+              <span>🖤 Black Theme</span>
+              <span>✨ Golden Bond</span>
+              <span>🥟 Momos Partners</span>
+              <span>💍 Forever</span>
+            </div>
+            <div class="cert-sign-row">
+              <span>1 Jan 2027 • 12:00 AM</span>
+              <span>Made For Each Other 💛</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="grandFinaleBtn" class="gold-btn pulse-btn full-mobile-btn" style="margin-top:20px;">
+          Grand Fireworks &amp; Piggy Shower 🎆🐷
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-pig" id="footerPigSvg"></div>
+      <p class="footer-names">Krishnanand Yadav 💛 Dolly Yadav</p>
+      <p class="footer-note">Black Aesthetics • Golden Dreams • Unlimited Piggy Love • 2027</p>
+    </footer>
+  </main>
+
+  <!-- MOBILE APP-STYLE BOTTOM NAVIGATION BAR -->
+  <nav id="bottomNav" class="bottom-nav hidden-nav" aria-label="Quick Navigation">
+    <a href="#piggy-zone" class="nav-item"><span>🐷</span><small>Piggy</small></a>
+    <a href="#memories" class="nav-item"><span>📸</span><small>Photos</small></a>
+    <a href="#surprises" class="nav-item"><span>🎁</span><small>Gifts</small></a>
+    <a href="#letter" class="nav-item"><span>💌</span><small>Letter</small></a>
+    <a href="#midnight-vault" class="nav-item nav-highlight"><span>🕛</span><small>12 AM</small></a>
+  </nav>
+
+  <!-- FULLSCREEN PHOTO LIGHTBOX -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Close photo">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Full Memory View" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- TOAST POPUP -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
